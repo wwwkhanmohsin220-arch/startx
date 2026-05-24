@@ -1,0 +1,44 @@
+SHARED DATABASE SETUP
+=====================
+
+This project uses one shared database file:
+
+    local_data.sqlite3
+
+Keep this database file on the main laptop only.
+Do not copy this database to every laptop if you want everyone to see the same records.
+
+MAIN LAPTOP IP
+--------------
+
+Your current Wi-Fi IPv4 address is:
+
+    192.168.0.114
+
+On the main laptop, start the Flask server from the project folder:
+
+    cd "D:\shaheer dangu"
+    .\.venv\Scripts\python.exe app.py
+
+Or run:
+
+    .\start_server.ps1
+
+OTHER DEVICES
+-------------
+
+On mobile phones or other laptops connected to the same Wi-Fi, open:
+
+    http://192.168.0.114:5000/admin
+
+All devices will use the same app and the same database on the main laptop.
+
+IMPORTANT
+---------
+
+1. The main laptop must stay on.
+2. All devices must be connected to the same Wi-Fi.
+3. If Windows Firewall asks, allow Python on private networks.
+4. If your Wi-Fi reconnects, the IP address may change. Run ipconfig again and use the new IPv4 address.
+5. Back up local_data.sqlite3 regularly.
+6. Do not upload local_data.sqlite3 to GitHub because it contains real records.

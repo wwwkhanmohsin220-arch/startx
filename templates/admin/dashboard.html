@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Local Admin{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>Admin dashboard</h1>
+        <p class="subtle">Local records for members, employees, phone numbers, and locations.</p>
+    </div>
+</div>
+
+<section class="grid">
+    <article class="card">
+        <h2>Members</h2>
+        <p class="subtle">People connected to the society or service area.</p>
+        <div class="stat">{{ counts.member }}</div>
+        <div class="button-row">
+            <a class="btn" href="{{ url_for('create_record', section='members') }}">Add member</a>
+            <a class="btn secondary" href="{{ url_for('records', section='members') }}">View members</a>
+        </div>
+    </article>
+    <article class="card">
+        <h2>Employees</h2>
+        <p class="subtle">Workers grouped by category, such as plumber or electrician.</p>
+        <div class="stat">{{ counts.employee }}</div>
+        <div class="button-row">
+            <a class="btn" href="{{ url_for('create_record', section='employees') }}">Add employee</a>
+            <a class="btn secondary" href="{{ url_for('records', section='employees') }}">View employees</a>
+        </div>
+    </article>
+</section>
+
+<section style="margin-top: 24px;">
+    <div class="topbar">
+        <div>
+            <h1 style="font-size: 24px;">Undo deleted records</h1>
+            <p class="subtle">Deleted rows stay recoverable here.</p>
+        </div>
+    </div>
+
+    {% if deleted %}
+        <div class="undo-list">
+            {% for item in deleted %}
+                <div class="undo-item">
+                    <div>
+                        <strong>{{ item.name }}</strong>
+                        <span class="tag">{{ item.kind }}</span>
+                        {% if item.category %}<span class="tag">{{ item.category }}</span>{% endif %}
+                        <p class="subtle">{{ item.phone }} · {{ item.location }}</p>
+                    </div>
+                    <form method="post" action="{{ url_for('undo', token=item.undo_token) }}">
+                        <button class="btn warning small" type="submit">Undo</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty card">No deleted records yet.</div>
+    {% endif %}
+</section>
+{% endblock %}

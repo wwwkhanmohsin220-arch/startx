@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Edit" if record else "Add" }} {{ meta.single }} - Local Admin{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>{{ "Edit" if record else "Add" }} {{ meta.single }}</h1>
+        <p class="subtle">This data is saved in the local SQLite database on this computer.</p>
+    </div>
+    <a class="btn secondary" href="{{ url_for('records', section=section) }}">Back to {{ meta.title|lower }}</a>
+</div>
+
+<form class="form-panel" method="post">
+    <div class="form-grid">
+        <label>
+            Name
+            <input name="name" value="{{ record.name if record else request.form.get('name', '') }}" required autocomplete="name">
+        </label>
+
+        <label>
+            Call number
+            <input name="phone" value="{{ record.phone if record else request.form.get('phone', '') }}" required autocomplete="tel">
+        </label>
+
+        <label>
+            {{ meta.category_label }}
+            <input
+                name="category"
+                list="category-options"
+                value="{{ record.category if record else request.form.get('category', '') }}"
+                placeholder="{{ meta.category_placeholder }}"
+            >
+            <datalist id="category-options">
+                {% for category in categories %}
+                    <option value="{{ category }}"></option>
+                {% endfor %}
+            </datalist>
+        </label>
+
+        <label>
+            Location
+            <input name="location" value="{{ record.location if record else request.form.get('location', '') }}" required autocomplete="street-address">
+        </label>
+
+        <label class="span-2">
+            Notes
+            <textarea name="notes" placeholder="Any extra detail">{{ record.notes if record else request.form.get('notes', '') }}</textarea>
+        </label>
+    </div>
+
+    <div class="button-row" style="margin-top: 22px;">
+        <button class="btn" type="submit">Save {{ meta.single }}</button>
+        <a class="btn secondary" href="{{ url_for('records', section=section) }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
